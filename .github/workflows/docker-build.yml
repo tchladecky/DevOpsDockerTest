@@ -75,6 +75,11 @@ jobs:
       working-directory: ./terraform
       run: terraform plan
 
+    - name: Import existing ECR repository
+      working-directory: ./terraform
+      run: |
+        terraform import aws_ecr_repository.python_calculator python-calculator || true  
+
     - name: Terraform Apply
       working-directory: ./terraform
       run: terraform apply -auto-approve
