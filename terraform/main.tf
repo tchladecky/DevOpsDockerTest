@@ -20,6 +20,10 @@ resource "aws_ecr_repository" "python_calculator" {
     scan_on_push = true
   }
 
+  lifecycle {
+    ignore_changes = all
+  }
+
   tags = {
     Environment = var.environment
     Project     = "DevOps-Course"
